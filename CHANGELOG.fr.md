@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=16582a0c0c3f54a30e81b02a406462c0b93afc74ab0811f1ba76fd7248810d4f -->
+<!-- phil-dev source-sha256=1465c781a3e3e771d651d60983acb7a04a23786e06986db07722dd51c9a5ecb8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `phil/poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.4-alpha - 2026-12-18
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+
+### Sécurité
+
+- Exige `symfony/ux-twig-component` en 3.9.1 : la version de sécurité de Symfony UX du 2026-12-16 l'associe au
+  `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus acceptées.
+  `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il accompagne :
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` et
+  `CVE-2026-153407`.
 
 ## 0.4.3-alpha - 2026-12-11
 
