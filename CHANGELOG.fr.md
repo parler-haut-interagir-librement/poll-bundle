@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1465c781a3e3e771d651d60983acb7a04a23786e06986db07722dd51c9a5ecb8 -->
+<!-- phil-dev source-sha256=92c9af1563152f77c3b3a45cd4ddc3e7c13441b304a49358a369dab59e1555af -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-22
+
+### Modifié
+
+- **Rupture.** Les pages dessinent la recette `Select` de `phil/ux-kit-bundle` là où elles dessinaient
+  `NativeSelect`, que le kit y a fondue : installer `select` au lieu de `native-select`. Le contrôle est le même
+  `select`, sous le `data-slot` `select`, ses options sous `select-option`.
+
+### Retiré
+
+- Le kit Shadcn n'est plus pris en charge ni testé : le bulletin et les résultats sont dessinés par les seules recettes
+  de `phil/ux-kit-bundle`. Les dépendances de développement laissent `symfony/ux-toolkit` et `twig/html-extra`.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.4.4-alpha - 2026-12-18
 

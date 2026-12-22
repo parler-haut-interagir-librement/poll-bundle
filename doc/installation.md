@@ -38,16 +38,13 @@ The templates draw their parts with recipes of the PHIL UX kit, installed in the
 Toolkit; nothing is rendered from `vendor/`:
 
 ```sh
-for recipe in field radio-group checkbox native-select button progress; do
+for recipe in field radio-group checkbox select button progress; do
     php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
-A site on Tailwind installs the same six recipes from the Shadcn kit of the Toolkit instead, with `label`, which its
-`Field:Label` calls, and Symfony UX Icons, which its checkbox and select draw; the templates give the recipes only
-what both kits read the same way. They are found under the components subdirectory of the `ux_toolkit`
-configuration; in an environment where the Toolkit is not enabled, as production often is, repeat it in
-`kit_subdirectory`.
+The recipes are found under the components subdirectory of the `ux_toolkit` configuration; in an environment where the
+Toolkit is not enabled, as production often is, repeat it in `kit_subdirectory`.
 
 ## The tables
 

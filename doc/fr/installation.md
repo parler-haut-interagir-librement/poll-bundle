@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=bbab951c756506387e2bdc5dff44181e46a86a992032a7feb1b375b7b7721ce0 -->
+<!-- phil-dev source-sha256=64a7f1d4aeef0ff77513caf3e76fc8740c1c20c1769eb7344c8469f54ddab982 -->
 # Installation
 
 ## Prérequis
@@ -39,14 +39,12 @@ Les gabarits dessinent leurs parties avec des recettes du kit PHIL UX, installé
 Toolkit ; rien n'est rendu depuis `vendor/` :
 
 ```sh
-for recipe in field radio-group checkbox native-select button progress; do
+for recipe in field radio-group checkbox select button progress; do
     php bin/console ux:install $recipe --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 done
 ```
 
-Un site sur Tailwind installe plutôt les six mêmes recettes depuis le kit Shadcn du Toolkit, avec `label`, qu'appelle
-son `Field:Label`, et Symfony UX Icons, que dessinent sa case à cocher et sa liste ; les gabarits ne donnent aux
-recettes que ce que les deux kits lisent de la même façon. On les trouve sous le sous-répertoire des composants de la configuration `ux_toolkit` ;
+On trouve les recettes sous le sous-répertoire des composants de la configuration `ux_toolkit` ;
 dans un environnement où le Toolkit n'est pas activé, comme l'est souvent la production, répétez-le dans
 `kit_subdirectory`.
 
