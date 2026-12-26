@@ -73,22 +73,22 @@ final class TemplatesTest extends KernelTestCase
         self::assertSame($poll->id, $form->attr('data-phil-poll'));
         self::assertSame('tok', $page->filter('input[type="hidden"][name="_token"]')->attr('value'));
 
-        $fieldset = $page->filter('fieldset[data-slot="field-set"].isFieldSet');
+        $fieldset = $page->filter('fieldset[data-slot="field-set"]');
         self::assertSame($id.'-help', $fieldset->attr('aria-describedby'));
         self::assertNull($fieldset->attr('disabled'));
-        self::assertSame('Tea or coffee?', $fieldset->filter('legend[data-slot="field-legend"][data-variant="legend"].isFieldLegend')->text());
-        self::assertSame('Choose one option.', $page->filter('#'.$id.'-help[data-slot="field-description"].isFieldDescription')->text());
+        self::assertSame('Tea or coffee?', $fieldset->filter('legend[data-slot="field-legend"][data-variant="legend"]')->text());
+        self::assertSame('Choose one option.', $page->filter('#'.$id.'-help[data-slot="field-description"]')->text());
 
         $group = $page->filter('[role="radiogroup"][data-slot="radio-group"].isRadioGroup');
         self::assertSame($id.'-question', $group->attr('aria-labelledby'));
         self::assertSame('Tea or coffee?', $group->filter('#'.$id.'-question')->text());
-        self::assertCount(3, $group->filter('[role="group"][data-slot="field"][data-orientation="horizontal"].isField.isHorizontal'));
+        self::assertCount(3, $group->filter('[role="group"][data-slot="field"][data-orientation="horizontal"].isHorizontal'));
         $radios = $group->filter('input[type="radio"][data-slot="radio-group-item"][name="choice"]');
         self::assertSame(['tea', 'coffee', ''], $radios->each(static fn (Crawler $radio): ?string => $radio->attr('value')));
         self::assertSame([$id.'-tea', $id.'-coffee', $id.'--blank'], $radios->each(static fn (Crawler $radio): ?string => $radio->attr('id')));
         self::assertSame([null, null, null], $radios->each(static fn (Crawler $radio): ?string => $radio->attr('checked')));
         self::assertSame([null, null, null], $radios->each(static fn (Crawler $radio): ?string => $radio->attr('required')), 'A poll accepting a blank ballot requires no choice.');
-        self::assertSame('Coffee & milk', $page->filter('label[data-slot="field-label"].isFieldLabel[for="'.$id.'-coffee"]')->text());
+        self::assertSame('Coffee & milk', $page->filter('label[data-slot="field-label"][for="'.$id.'-coffee"]')->text());
         self::assertStringContainsString('>Coffee &amp; milk</label>', $html);
         self::assertSame('Blank ballot', $page->filter('label[for="'.$id.'--blank"]')->text());
 
@@ -231,7 +231,7 @@ final class TemplatesTest extends KernelTestCase
         self::assertCount(0, new Crawler($this->draw("{{ include('@PhilPoll/ballot.html.twig', {ballot: phil_poll_ballot(poll, 'user:cid'), action: '/vote'}) }}", $poll->id))->filter('input[checked]'));
     }
 
-    public function testTheErrorsOfABallotRefusedAreAnnounced(): void
+    public function testTheErrorsOfABallotRefusedAreNamedByItsFieldset(): void
     {
         $poll = $this->polls->create(new PollDraft('Which?', [PollOption::of('a', 'A'), PollOption::of('b', 'B'), PollOption::of('c', 'C')], BallotKind::Multiple, maxChoices: 2), ResourceReference::of('user', 'ada'));
         $id = 'phil-poll-'.$poll->id;
@@ -240,12 +240,12 @@ final class TemplatesTest extends KernelTestCase
         $fieldset = $page->filter('fieldset');
         self::assertSame($id.'-help '.$id.'-error', $fieldset->attr('aria-describedby'));
         self::assertSame('true', $fieldset->attr('aria-invalid'));
-        self::assertSame('Choose at most 2 options.', $fieldset->filter('#'.$id.'-error[role="alert"][data-slot="field-error"]')->text());
+        self::assertSame('Choose at most 2 options.', $fieldset->filter('#'.$id.'-error[data-slot="field-error"]:not([role])')->text());
 
         $calm = new Crawler($this->draw("{{ include('@PhilPoll/ballot.html.twig', {ballot: phil_poll_ballot(poll, 'user:bob'), action: '/vote'}) }}", $poll->id));
         self::assertSame($id.'-help', $calm->filter('fieldset')->attr('aria-describedby'));
         self::assertNull($calm->filter('fieldset')->attr('aria-invalid'));
-        self::assertCount(0, $calm->filter('[role="alert"]'));
+        self::assertCount(0, $calm->filter('[data-slot="field-error"]'));
     }
 
     public function testTheResultsOfAScaleAreItsDistributionAndItsMean(): void

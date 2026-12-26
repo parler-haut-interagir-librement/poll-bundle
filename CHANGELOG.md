@@ -6,6 +6,13 @@ All notable changes to `phil/poll-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.1-alpha - 2026-12-26
+
+### Changed
+
+- The messages of a ballot refused take no `role="alert"` any more, as `Field:Error` of `phil/ux-kit-bundle` 0.11 writes
+  them: rendered with the page, they are read through the fieldset, which names them.
+
 ## 0.5.0-alpha - 2026-12-22
 
 ### Changed
