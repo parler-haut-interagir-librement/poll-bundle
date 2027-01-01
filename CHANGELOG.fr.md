@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f469931b0cd83003965c86c67f9570fece894fcee600ee0d03b0664d74bc989d -->
+<!-- phil-dev source-sha256=7e319d77f03b385e674ff57f37f0f541033b9f5ed2f4ff2bb285f03f402d2f0f -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,34 @@
 Tous les changements notables de `phil/poll-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.6.0-alpha - 2027-01-01
+
+**À la mise à niveau :** si l'application avait enregistré son propre exportateur ou effaceur sous le nom de module
+`polls`, retirez-le : phil/privacy-bundle refuse deux modules du même nom.
+
+### Sécurité
+
+- Avec `phil/privacy-bundle` 0.6.4 ou plus récent, les bulletins d'un membre, ses participations aux sondages anonymes
+  et les sondages qu'il a créés font partie de ses demandes d'accès et d'effacement ; ils manquaient aux deux, et un
+  effacement déclaré fait laissait sa référence à côté de ses choix. L'effacement retire le membre de ses bulletins, qui
+  comptent toujours, supprime ses participations et confie ses sondages à `member:deleted-member`. Voir [Données
+  personnelles](doc/fr/anonymity.md#données-personnelles).
+
+### Ajouté
+
+- L'option `privacy.account_kind`, `user` par défaut, pour une application dont les personnes concernées sont de simples
+  identifiants, et les ports `VoterRecords` et `CreatorPolls`, que les deux stockages implémentent.
+- **Rupture.** `PollRepository` gagne `isInTransaction()`, qu'un magasin de l'application implémente : voir [Mise à
+  niveau depuis 0.5](doc/fr/installation.md#mise-à-niveau-depuis-05).
+
+### Corrigé
+
+- Un dépouillement lu dans une transaction n'est plus gardé dans le cache : après une annulation, il était servi pour le
+  bulletin suivant, et sur MySQL et MariaDB il pouvait oublier les bulletins des autres.
+- Un sondage dont la méthode ne sait pas dépouiller les options est refusé dès sa création, comme `nps` sur une échelle
+  de 1 à 5 : il prenait des bulletins, puis ses résultats ne s'ouvraient jamais. Voir [Mise à niveau depuis
+  0.5](doc/fr/installation.md#mise-à-niveau-depuis-05) pour les sondages déjà créés.
 
 ## 0.5.1-alpha - 2026-12-26
 

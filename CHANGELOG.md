@@ -6,6 +6,34 @@ All notable changes to `phil/poll-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.6.0-alpha - 2027-01-01
+
+**When upgrading:** if the application registered an exporter or an eraser of its own under the module name `polls`,
+remove it: phil/privacy-bundle refuses two modules of one name.
+
+### Security
+
+- With `phil/privacy-bundle` 0.6.4 or later, the ballots of a member, their participations in anonymous polls and the
+  polls they created are part of their access and erasure requests; they were missing from both, and an erasure reported
+  done left their reference beside their choices. The erasure takes the member off their ballots, which still count,
+  deletes their participations and gives their polls to `member:deleted-member`. See [Personal
+  data](doc/anonymity.md#personal-data).
+
+### Added
+
+- The option `privacy.account_kind`, `user` by default, for an application whose data subjects are bare identifiers, and
+  the ports `VoterRecords` and `CreatorPolls`, which both stores implement.
+- **Break.** `PollRepository` gains `isInTransaction()`, which a store of the application implements: see [Upgrading from
+  0.5](doc/installation.md#upgrading-from-05).
+
+### Fixed
+
+- A count read inside a transaction is no longer kept in the cache: rolled back, it was served for the next ballot, and
+  on MySQL and MariaDB it could miss the ballots of others.
+- A poll whose counting method cannot count its options is refused when it is created, such as `nps` on a scale from 1
+  to 5: it took ballots, then its results never opened. See [Upgrading from 0.5](doc/installation.md#upgrading-from-05)
+  for the polls already created.
+
 ## 0.5.1-alpha - 2026-12-26
 
 ### Changed
